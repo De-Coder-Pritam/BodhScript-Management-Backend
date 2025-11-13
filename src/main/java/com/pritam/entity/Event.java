@@ -2,9 +2,9 @@ package com.pritam.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.List;
 
 @Entity
 @Table(name = "events")
@@ -31,7 +31,8 @@ public class Event {
     private String winner2Name;
     private String winner3RegId;
     private String winner3Name;
+    private String registrationUrl;
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EventImage> images;
+    // Single image URL stored (Cloudinary secure_url)
+    private String imageUrl;
 }
